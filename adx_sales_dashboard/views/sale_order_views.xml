@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--
+        BUG FIX: Changed record id from 'sale.view_quotation_tree_with_onboarding'
+        (which would REPLACE the base Odoo record) to a new unique id
+        'adx_sale_order_list_view' that properly inherits it.
+    -->
+    <record id="adx_sale_order_list_view" model="ir.ui.view">
+        <field name="name">sale.order.list.adx_dashboard</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+        <field name="arch" type="xml">
+            <list position="attributes">
+                <attribute name="js_class">sale_dashboard_list</attribute>
+            </list>
+        </field>
+    </record>
+
+    <record id="adx_sale_order_view_search_inherit_quotation" model="ir.ui.view">
+        <field name="name">adx.sale.order.search.inherit.quotation</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_view_search_inherit_quotation"/>
+        <field name="arch" type="xml">
+            <filter name="sales" position="before">
+                <separator/>
+                <filter string="My Sales Orders" name="my_orders"
+                        domain="[('user_id', '=', uid), ('state', '=', 'sale')]"/>
+            </filter>
+            <filter name="sales" position="after">
+                <separator/>
+                <filter string="My To Invoice" name="my_to_invoice"
+                        domain="[('user_id', '=', uid), ('invoice_status','=','to invoice')]"/>
+                <filter string="To Invoice" name="to_invoice" domain="[('invoice_status','=','to invoice')]"/>
+                <separator/>
+                <filter string="My Pending Deliveries" name="my_pending_deliveries"
+                        domain="[('user_id', '=', uid), ('adx_delivery_status','=','pending')]"/>
+                <filter string="Pending Deliveries" name="pending_deliveries"
+                        domain="[('adx_delivery_status','=','pending')]"/>
+                <separator/>
+                <!-- Payment KPIs -->
+                <filter string="My Partially Paid" name="my_partially_paid"
+                        domain="[('user_id', '=', uid), ('is_partially_paid','=',True)]"/>
+                <filter string="Partially Paid" name="partially_paid" domain="[('is_partially_paid','=',True)]"/>
+                <separator/>
+                <filter string="My Overdue Payments" name="my_overdue_payments"
+                        domain="[('user_id', '=', uid), ('is_overdue_payment','=',True)]"/>
+                <filter string="Overdue Payments" name="overdue_payments" domain="[('is_overdue_payment','=',True)]"/>
+                <separator/>
+                <!-- Delivery KPIs -->
+                <filter string="My Partially Delivered" name="my_partially_delivered"
+                        domain="[('user_id', '=', uid), ('is_partially_delivered','=',True)]"/>
+                <filter string="Partially Delivered" name="partially_delivered"
+                        domain="[('is_partially_delivered','=',True)]"/>
+                <separator/>
+                <filter string="My Late Delivery" name="my_late_delivery"
+                        domain="[('user_id', '=', uid), ('is_late_delivery','=',True)]"/>
+                <filter string="Late Delivery" name="late_delivery" domain="[('is_late_delivery','=',True)]"/>
+                <separator/>
+                <filter string="My Waiting" name="my_waiting_stock"
+                        domain="[('user_id', '=', uid), ('is_waiting_stock','=',True)]"/>
+                <filter string="Waiting" name="waiting_stock" domain="[('is_waiting_stock','=',True)]"/>
+                <separator/>
+                <!-- Other KPIs -->
+                <filter string="My Cancelled Orders" name="my_cancelled"
+                        domain="[('user_id', '=', uid), ('state','=','cancel')]"/>
+                <filter string="Cancelled Orders" name="cancelled" domain="[('state','=','cancel')]"/>
+                <separator/>
+                <filter string="My Returned Orders" name="my_returned"
+                        domain="[('user_id', '=', uid), ('is_returned','=',True)]"/>
+                <filter string="Returned Orders" name="returned" domain="[('is_returned','=',True)]"/>
+                <separator/>
+                <filter string="My Backordered Items" name="my_backordered"
+                        domain="[('user_id', '=', uid), ('is_backordered','=',True)]"/>
+                <filter string="Backordered Items" name="backordered" domain="[('is_backordered','=',True)]"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

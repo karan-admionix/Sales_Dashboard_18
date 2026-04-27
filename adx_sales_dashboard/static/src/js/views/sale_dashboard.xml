@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="adx_sales_dashboard.SaleDashboard">
+        <div class="o_sale_dashboard border-bottom bg-view">
+            <div class="container-fluid py-3">
+                <div class="d-flex align-items-stretch gap-2">
+
+                    <!-- Left: 2 rows of 6 KPI cards -->
+                    <div class="flex-grow-1">
+                        <!-- Row 1 -->
+                        <div class="row g-2 mb-2">
+                            <div class="col-6 col-md-2">
+                                <div t-on-click="setSearchContext" title="All Draft Quotations" filter_name="draft"
+                                     t-attf-class="o_dashboard_card card h-100 text-center border-0 cursor-pointer {{ saleData['global']['draft']['all'] == 0 ? 'card-quotes-zero' : 'card-quotes' }}">
+                                    <div class="card-body">
+                                        <div class="card-count">
+                                            <span t-out="saleData['global']['draft']['all']"/>
+                                        </div>
+                                        <div class="card-label">Quotes</div>
+                                        <div t-if="multiuser" class="card-my smaller">My:
+                                            <span t-out="saleData['my']['draft']['all']"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <div t-on-click="setSearchContext" title="All Orders" filter_name="sales"
+                                     t-attf-class="o_dashboard_card card h-100 text-center border-0 cursor-pointer {{ saleData['global']['confirmed']['all'] == 0 ? 'card-orders-zero' : 'card-orders' }}">
+                                    <div class="card-body">
+                                        <div class="card-count">
+                                            <span t-out="saleData['global']['confirmed']['all']"/>
+                                        </div>
+                                        <div class="card-label">Orders</div>
+                                        <div t-if="multiuser" class="card-my smaller">My:
+                                            <span t-out="saleData['my']['confirmed']['all']"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <div t-on-click="setSearchContext" title="To Invoice" filter_name="to_invoice"
+                                     t-attf-class="o_dashboard_card card h-100 text-center border-0 cursor-pointer {{ saleData['global']['to_invoice']['all'] == 0 ? 'card-primary-zero' : 'card-primary' }}">
+                                    <div class="card-body">
+                                        <div class="card-count">
+                                            <span t-out="saleData['global']['to_invoice']['all']"/>
+                                        </div>
+                                        <div class="card-label">To Invoice</div>
+                                        <div t-if="multiuser" class="card-my smaller">My:
+                                            <span t-out="saleData['my']['to_invoice']['all']"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <div t-on-click="setSearchContext" title="Pending Deliveries"
+                                     filter_name="pending_deliveries"
+                                     t-attf-class="o_dashboard_card card h-100 text-center border-0 cursor-pointer {{ saleData['global']['pending_deliveries']['all'] == 0 ? 'card-primary-zero' : 'card-primary' }}">
+                                    <div class="card-body">
+                                        <div class="card-count">
+                                            <span t-out="saleData['global']['pending_deliveries']['all']"/>
+                                        </div>
+                                        <div class="card-label">Pending</div>
+                                        <div t-if="multiuser" class="card-my smaller">My:
+                                            <span t-out="saleData['my']['pending_deliveries']['all']"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <div t-on-click="setSearchContext" title="Partially Paid" filter_name="partially_paid"
+                                     t-attf-class="o_dashboard_card card h-100 text-center border-0 cursor-pointer {{ saleData['global']['partially_paid']['all'] == 0 ? 'card-warning-zero' : 'card-warning' }}">
+                                    <div class="card-body">
+                                        <div class="card-count">
+                                            <span t-out="saleData['global']['partially_paid']['all']"/>
+                                        </div>
+                                        <div class="card-label">Partial Pay</div>
+                                        <div t-if="multiuser" class="card-my smaller">My:
+                                            <span t-out="saleData['my']['partially_paid']['all']"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <div t-on-click="setSearchContext" title="Overdue Payments"
+                                     filter_name="overdue_payments"
+                                     t-attf-class="o_dashboard_card card h-100 text-center border-0 cursor-pointer {{ saleData['global']['overdue_payments']['all'] == 0 ? 'card-danger-zero' : 'card-danger' }}">
+                                    <div class="card-body">
+                                        <div class="card-count">
+                                            <span t-out="saleData['global']['overdue_payments']['all']"/>
+                                        </div>
+                                        <div class="card-label">Overdue</div>
+                                        <div t-if="multiuser" class="card-my smaller">My:
+                                            <span t-out="saleData['my']['overdue_payments']['all']"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Row 2 -->
+                        <div class="row g-2">
+                            <div class="col-6 col-md-2">
+                                <div t-on-click="setSearchContext" title="Partially Delivered"
+                                     filter_name="partially_delivered"
+                                     t-attf-class="o_dashboard_card card h-100 text-center border-0 cursor-pointer {{ saleData['global']['partially_delivered']['all'] == 0 ? 'card-warning-zero' : 'card-warning' }}">
+                                    <div class="card-body">
+                                        <div class="card-count">
+                                            <span t-out="saleData['global']['partially_delivered']['all']"/>
+                                        </div>
+                                        <div class="card-label">Partial Del</div>
+                                        <div t-if="multiuser" class="card-my smaller">My:
+                                            <span t-out="saleData['my']['partially_delivered']['all']"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <div t-on-click="setSearchContext" title="Late Delivery" filter_name="late_delivery"
+                                     t-attf-class="o_dashboard_card card h-100 text-center border-0 cursor-pointer {{ saleData['global']['late_delivery']['all'] == 0 ? 'card-danger-zero' : 'card-danger' }}">
+                                    <div class="card-body">
+                                        <div class="card-count">
+                                            <span t-out="saleData['global']['late_delivery']['all']"/>
+                                        </div>
+                                        <div class="card-label">Late Del</div>
+                                        <div t-if="multiuser" class="card-my smaller">My:
+                                            <span t-out="saleData['my']['late_delivery']['all']"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <div t-on-click="setSearchContext" title="Waiting for Stock" filter_name="waiting_stock"
+                                     t-attf-class="o_dashboard_card card h-100 text-center border-0 cursor-pointer {{ saleData['global']['waiting_stock']['all'] == 0 ? 'card-warning-zero' : 'card-warning' }}">
+                                    <div class="card-body">
+                                        <div class="card-count">
+                                            <span t-out="saleData['global']['waiting_stock']['all']"/>
+                                        </div>
+                                        <div class="card-label">Waiting</div>
+                                        <div t-if="multiuser" class="card-my smaller">My:
+                                            <span t-out="saleData['my']['waiting_stock']['all']"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <div t-on-click="setSearchContext" title="Cancelled Orders" filter_name="cancelled"
+                                     class="o_dashboard_card card h-100 text-center border-0 cursor-pointer card-cancelled">
+                                    <div class="card-body">
+                                        <div class="card-count">
+                                            <span t-out="saleData['global']['cancelled']['all']"/>
+                                        </div>
+                                        <div class="card-label">Cancelled</div>
+                                        <div t-if="multiuser" class="card-my smaller">My:
+                                            <span t-out="saleData['my']['cancelled']['all']"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <div t-on-click="setSearchContext" title="Returned Orders" filter_name="returned"
+                                     t-attf-class="o_dashboard_card card h-100 text-center border-0 cursor-pointer {{ saleData['global']['returned']['all'] == 0 ? 'card-danger-zero' : 'card-danger' }}">
+                                    <div class="card-body">
+                                        <div class="card-count">
+                                            <span t-out="saleData['global']['returned']['all']"/>
+                                        </div>
+                                        <div class="card-label">Returns</div>
+                                        <div t-if="multiuser" class="card-my smaller">My:
+                                            <span t-out="saleData['my']['returned']['all']"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-2">
+                                <div t-on-click="setSearchContext" title="Backordered Items" filter_name="backordered"
+                                     t-attf-class="o_dashboard_card card h-100 text-center border-0 cursor-pointer {{ saleData['global']['backordered']['all'] == 0 ? 'card-warning-zero' : 'card-warning' }}">
+                                    <div class="card-body">
+                                        <div class="card-count">
+                                            <span t-out="saleData['global']['backordered']['all']"/>
+                                        </div>
+                                        <div class="card-label">Backorders</div>
+                                        <div t-if="multiuser" class="card-my smaller">My:
+                                            <span t-out="saleData['my']['backordered']['all']"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: OTD & Days to Order as plain stats -->
+                    <div class="o_dashboard_stats d-flex flex-column justify-content-center align-items-center gap-4 px-4">
+                        <div class="stat-block text-center">
+                            <div class="stat-value"><span t-out="saleData['global']['otd']"/>%
+                            </div>
+                            <div class="stat-label">OTD</div>
+                            <div t-if="multiuser" class="stat-my">My:<span t-out="saleData['my']['otd']"/>%
+                            </div>
+                        </div>
+                        <div class="stat-block text-center">
+                            <div class="stat-value">
+                                <span t-out="saleData['global']['days_to_order']"/>
+                            </div>
+                            <div class="stat-label">Days to Order</div>
+                            <div t-if="multiuser" class="stat-my">My:
+                                <span t-out="saleData['my']['days_to_order']"/>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>app index</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+              rel="stylesheet"/>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+
+    </head>
+
+
+    <body style="font-family: &quot;Montserrat&quot;, sans-serif;background-color: #71639e08;">
+
+        <div class="container-fluid">
+
+            <!--Header / Supports block-->
+            <div class="supports my-3 py-3"
+                 style="padding: 0 35px; border-bottom: 4px solid #e9ecef; background-color: white;">
+                <div class="row justify-content-between align-items-center">
+
+                    <!--Company Logo-->
+                    <div class="col-md-3">
+                        <div class="my-3 mx-auto ms-md-0 text-center text-md-start" style="width: 250px;">
+                            <img src="./icons/logo.png" style="width: auto%; max-width: 100%; max-height: 100px;">
+                        </div>
+                    </div>
+
+                    <!--Supported Edition Block-->
+                    <div class="col-md-9">
+                        <div class="row">
+                            <div class="my-3 d-sm-flex align-items-center justify-content-center justify-content-sm-end text-center">
+                                <span class="me-3"><b>Edition: </b></span>
+
+                                <!--Comment the unsupported edition-->
+                                <div class="text-center my-1 mx-1"
+                                     style="background-color: #9e6390 !important; font-size: 1rem !important;
+                                     color: #fff !important; font-weight: 500 !important; padding: 8px !important;
+                                     border-radius: 5px !important; min-width: 130px !important;">
+                                    Community
+                                </div>
+                                <div class="text-center my-1 mx-1"
+                                     style="background-color: #9e6390 !important; font-size: 1rem !important;
+                                     color: #fff !important; font-weight: 500 !important; padding: 8px !important;
+                                     border-radius: 5px !important; min-width: 130px !important;">
+                                    Enterprise
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--Hosting Block-->
+                        <div class="row float-sm-end" style="margin-top: 10px;display: flex;justify-content: end;">
+                            <div class="d-sm-flex align-items-center justify-content-end flex-wrap gap-2 text-center">
+                                <span class="me-3"><b>Hosting: </b></span>
+
+                                <!--
+                                    Update icon for supported hosting, Use 'alert-danger' class for not supported
+                                    and  'alert-success' class for supported hosting
+                                -->
+                                <div class="alert alert-success d-flex align-items-center justify-content-center gap-2 text-center col mx-1 my-1"
+                                     style="border: none; font-size: 1rem !important;color: #333 !important;
+                                     font-weight: 500 !important; padding: 8px !important;
+                                     border-radius: 5px !important; min-width: 150px !important;">
+                                    <img src="./icons/tick.png" alt="" width="18" height="18">
+                                    Odoo Online
+                                </div>
+
+                                <div class="alert alert-success d-flex align-items-center justify-content-center gap-2 text-center col mx-1 my-1"
+                                     style="border: none; font-size: 1rem !important; color: #333 !important;
+                                     font-weight: 500 !important; padding: 8px !important;
+                                     border-radius: 5px !important; min-width: 150px !important;">
+                                    <img src="./icons/tick.png" alt="" width="18" height="18">
+                                    Odoo.sh
+                                </div>
+
+                                <div class="alert alert-danger d-flex align-items-center justify-content-center gap-2 text-center col mx-1 my-1"
+                                     style="border: none; font-size: 1rem !important; color: #333 !important;
+                                     font-weight: 500 !important; padding: 8px !important;
+                                     border-radius: 5px !important; min-width: 150px !important;">
+                                    <img src="./icons/close.png" alt="" width="18" height="18">
+                                    On Premise
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!--App Title Block with email and whatsapp-->
+        <div class="container-fluid text-center py-5 py-md-3">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <!--Title-->
+                    <h3 style="font-size: 2.3rem;padding-top: 1rem;font-weight: 700;color: black;">
+                        Sales Dashboard – Turn Data into Revenue
+                    </h3>
+
+                    <!--Short Description-->
+                    <p class="para mb-4" style="font-size: 20px;color: #6b7280;">
+                        Gain complete visibility into your sales performance with a powerful, real-time dashboard built natively in Odoo. Track revenue, targets, and team performance through intuitive visuals and actionable insights—enabling faster decisions and smarter growth.
+                    </p>
+
+                    <div class="d-sm-flex justify-content-center gap-1 flex-wrap">
+
+                        <!--Add email address in href as mailto:abc@xyz.com-->
+                        <a href="/cdn-cgi/l/email-protection#da" class="contact-btn email-btn d-flex align-items-center gap-2 justify-content-center mx-1 my-1" style="position: relative;padding: 15px 25px;border: none; border-radius: 5px;
+                           font-size: 16px; font-weight: 600; text-decoration: none; color: white; cursor: pointer;
+                           min-width: 200px; background-color: #4facfe">
+                            <img src="./icons/mail.png" alt="" width="25" height="25">
+                            <span class="btn-text" style="font-size: 15px;letter-spacing: 0.5px;">
+                                sales@admionixsolutions.com
+                            </span>
+                        </a>
+
+                        <!--Update mobile in href as https://wa.me/1234567890-->
+                        <a href="https://wa.me/1234567890"
+                           class="contact-btn whatsapp-btn d-flex align-items-center gap-2 justify-content-center mx-1 my-1"
+                           style="position: relative;padding: 15px 25px;border: none; border-radius: 5px;
+                           font-size: 16px; font-weight: 600; text-decoration: none; color: white; cursor: pointer;
+                           min-width: 200px; background-color: #25d366;">
+                            <img src="./icons/whatsapp.png" alt="" width="25" height="25">
+                            <span class="btn-text" style="font-size: 15px;letter-spacing: 0.5px;">
+                                +91 76004 12541
+                            </span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!--Demo video block -- Comment if not required-->
+        <div class="container-fluid py-2 py-md-5">
+            <div class="row">
+
+                <div class="col-md-12">
+                    <!-- Video Card -->
+                    <div class="content-card video-card h-100 d-lg-flex align-items-center"
+                         style="border: 2px solid #ef44441f; border-radius: 5px; padding: 32px; overflow: hidden;">
+                        <div class="d-flex align-items-center justify-content-center flex-shrink-0 mb-2 mb-lg-0"
+                             style="width: 60px; height: 60px;border-radius: 10px;
+                             position: relative; overflow: hidden; background-color: #EF4444;">
+                            <img src="./icons/play.png" alt="" width="23px" height="23px">
+                        </div>
+                        <div class="mx-0 mx-lg-3">
+                            <h3 class="card-title"
+                                style="font-size: 20px;font-weight: 600;color: black; margin-bottom: 10px;letter-spacing: -0.025em;">
+                                Video Tutorial
+                            </h3>
+                            <p class="card-description mb-3 mb-lg-0"
+                               style="font-size: 16px;color: #6b7280;margin-bottom: 0;line-height: 1.6;">
+                                Watch our detailed video demonstrations and tutorials on YouTube for hands-on learning.
+                            </p>
+                        </div>
+
+                        <!--Update Video URL with actual video URL-->
+                        <a href="https://www.youtube.com/"
+                           class="card-action video-action d-flex align-items-center justify-content-center gap-2 ms-lg-auto"
+                           style="padding: 10px 20px; border-radius: 5px; font-weight: 500;
+                           font-size: 15px; text-decoration: none; border: none; width: max-content;
+                           background-color: #EF4444; color: white; transition: .3s;">
+                            <img src="./icons/play.png" alt="" width="15px" height="15px">
+                            Watch Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--External dependency block, Comment out if none-->
+        <div class="container-fluid py-2 py-md-3">
+            <div>
+                <div class="col-12">
+
+                    <div class="alert alert-info py-4 m-0"
+                         style="border-width: 1px; border-radius: 5px;">
+                        This module uses some external python dependencies :
+                        openpyxl, ofxparse and qifparse. Before
+                        installing the module install the python
+                        package
+                        first. The required python packages can be installed using the
+                        following commands.
+                        <br>
+                        <br/>
+                        <code class="d-block mt-2"
+                              style="background-color:#a2dae3; color: #09414a; padding: 6px 8px; border-radius: 5px;">
+                            pip install openpyxl
+                        </code>
+                        <code class="d-block mt-2"
+                              style="background-color:#a2dae3; color: #09414a; padding: 6px 8px; border-radius: 5px;">
+                            pip install ofxparse
+                        </code>
+                        <code class="d-block mt-2"
+                              style="background-color:#a2dae3; color: #09414a; padding: 6px 8px; border-radius: 5px;">
+                            pip install qifparse
+                        </code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--Key Features-->
+        <div class="container-fluid py-2 py-md-5">
+            <div class="highlights-section">
+
+                <h2 class="text-center" style="font-size: 2rem;font-weight: 700;color: black;">
+                    Key Features
+                </h2>
+
+                <div class="row" style="margin-top: 20px;">
+
+                    <!--Repeat below block for each new feature changing the icon, title and description-->
+                    <div class="col-md-4 mb-4">
+                        <div class="h-100"
+                             style="background-color: #c9f9cd; border-radius: 10px;
+                             padding: 32px; border: 2px solid #8af392; position: relative; overflow: hidden;">
+
+                            <h3 class="card-title"
+                                style="font-size: 20px;font-weight: 600;color: black;margin-bottom: 12px;letter-spacing: -0.025em;">
+                                Advanced KPI & Target Tracking
+                            </h3>
+                            <p class="card-description"
+                               style="font-size: 16px;color: #6b7280;margin-bottom: 0;line-height: 1.6;">
+                                Track sales targets, achievements, and conversion rates with clear visual indicators—enabling better planning and performance management.
+                            </p>
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <div class="h-100"
+                             style="background-color: #c9f9cd; border-radius: 10px;
+                             padding: 32px; border: 2px solid #8af392; position: relative; overflow: hidden;">
+
+<!--                            <div class="d-flex align-items-center justify-content-center gap-2"-->
+<!--                                 style="width: 60px; height: 60px; border-radius: 10px; margin-bottom: 24px;-->
+<!--                                 position: relative; overflow: hidden; background-color: #27752e;">-->
+<!--                                <img src="./icons/chart.png" alt="" width="30" height="30">-->
+<!--                            </div>-->
+
+                            <h3 class="card-title"
+                                style="font-size: 20px;font-weight: 600;color: black;margin-bottom: 12px;letter-spacing: -0.025em;">
+                                Real-Time Sales Performance
+                            </h3>
+                            <p class="card-description"
+                               style="font-size: 16px;color: #6b7280;margin-bottom: 0;line-height: 1.6;">
+                                Get instant visibility into revenue, quotations, and confirmed orders through a dynamic dashboard—helping you monitor business performance without delays.
+                            </p>
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <div class="h-100"
+                             style="background-color: #c9f9cd; border-radius: 10px;
+                             padding: 32px; border: 2px solid #8af392; position: relative; overflow: hidden;">
+
+<!--                            <div class="d-flex align-items-center justify-content-center gap-2"-->
+<!--                                 style="width: 60px; height: 60px; border-radius: 10px; margin-bottom: 24px;-->
+<!--                                 position: relative; overflow: hidden; background-color: #27752e;">-->
+<!--                                <img src="./icons/chart.png" alt="" width="30" height="30">-->
+<!--                            </div>-->
+
+                            <h3 class="card-title"
+                                style="font-size: 20px;font-weight: 600;color: black;margin-bottom: 12px;letter-spacing: -0.025em;">
+                                Sales Team & Trend Analysis
+                            </h3>
+                            <p class="card-description"
+                               style="font-size: 16px;color: #6b7280;margin-bottom: 0;line-height: 1.6;">
+                                Analyze salesperson performance and sales trends over time to identify opportunities, optimize strategies, and drive consistent growth.
+                            </p>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!--Informative tabs-->
+        <div class="container-fluid py-2 py-md-5">
+            <div>
+
+                <!--Tab Pills-->
+                <ul class="nav nav-pills justify-content-start justify-content-md-center pb-4"
+                    style="flex-flow: nowrap; overflow: hidden; overflow-x: auto;" id="pills" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link active" id="setup-tab-link" data-bs-toggle="pill"
+                           data-bs-target="#setup" type="button" role="tab"
+                           style="width: max-content; border-radius: 5px; margin: 0 5px; padding: 12px 24px;
+                           font-weight: 500; border: 2px solid #e9ecef;">
+                            Setup &amp; Configuration
+                        </a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link" id="screenshot-tab-link" data-bs-toggle="pill"
+                           data-bs-target="#screenshot" type="button" role="tab"
+                           style="width: max-content; border-radius: 5px; margin: 0 5px; padding: 12px 24px;
+                           font-weight: 500; border: 2px solid #e9ecef;">
+                            Screenshot
+                        </a>
+                    </li>
+                </ul>
+
+                <!--Tab Panes-->
+                <div class="tab-content bg-white rounded-4" style="border: 2px solid #e9ecef; border-radius: 5px;"
+                     id="pills_content">
+
+                    <!--Setup & Configuration-->
+                    <div class="tab-pane fade show active" id="setup" role="tabpanel">
+                        <div class="p-3 py-md-5">
+                            <div>
+                                <h2 class="text-center mb-2" style="font-size: 2rem;font-weight: 700;color: black;">
+                                    Configuration title
+                                </h2>
+                                <div class="para"
+                                     style="max-width: 80%;text-align: center;margin: auto;font-size: 18px;margin-bottom: 2rem;color: #6b7280;">
+
+                                    This module is easy to install and requires minimal configuration.
+
+                                    <ol style="text-align:left; margin-top:15px;">
+                                            <li>Install the module from the Apps menu.</li>
+                                            <li>Ensure the Sales module is installed and properly configured.</li>
+                                            <li>Navigate to the Sales Dashboard menu to access the dashboard.</li>
+                                            <li>Apply filters such as date range, salesperson, or team to customize insights as needed.</li>
+                                    </ol>
+
+                                    No additional setup is required. The dashboard automatically fetches and displays real-time sales data for immediate use.
+                                </div>
+
+                                <div style="border-radius: 5px; overflow: hidden; border: 2px solid #e7e7e7;">
+                                    <img src="./screenshots/1.png" alt="" style="max-width: 100%;height: auto; width: 100%;">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!--Screenshots-->
+                    <div class="tab-pane fade " id="screenshot" role="tabpanel">
+                        <div class="p-3 py-md-5">
+                            <div>
+                                <h2 class="text-center mb-2" style="font-size: 2rem;font-weight: 700;color: black;">
+                                    Screenshot title
+                                </h2>
+                                <div class="para"
+                                     style="max-width: 80%;text-align: center;margin: auto;font-size: 18px;margin-bottom: 2rem;color: #6b7280;">
+                                    Brief description of the feature.
+                                </div>
+
+                                <div style="border-radius: 5px; overflow: hidden; border: 2px solid #e7e7e7;">
+                                    <img src="./screenshots/1.png" alt="" style="max-width: 100%;height: auto;  width: 100%;">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!--Services-->
+        <div class="container-fluid py-2 py-md-5">
+            <div class="highlights-section">
+                <h2 class="text-center" style="font-size: 2rem; font-weight: 700; color: black;">
+                    Our Services
+                </h2>
+
+                <div class="row">
+
+                    <!--Odoo Customization-->
+                    <div class="col-md-3 mb-4">
+                        <div class="h-100 d-flex flex-column justify-content-center align-items-center text-center"
+                             style="background-color: #c9f9cd; border-radius: 10px;
+                                 padding: 32px; border: 2px solid #8af392; position: relative; overflow: hidden;">
+
+                            <div class="card-icon d-flex align-items-center justify-content-center gap-2"
+                                 style="width: 60px; height: 60px; border-radius: 10px; margin-bottom: 24px;
+                                     position: relative; overflow: hidden; background-color: #27752e;">
+                                <img src="./icons/Customization.svg" alt="" width="30" height="30">
+                            </div>
+                            <h3 class="card-title"
+                                style="font-size: 20px; font-weight: 600; color: black; letter-spacing: -0.025em;">
+                                Odoo Customization
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!--Odoo Implementation-->
+                    <div class="col-md-3 mb-4">
+                        <div class="h-100 d-flex flex-column justify-content-center align-items-center text-center"
+                             style="background-color: #c9f9cd; border-radius: 10px;
+                                 padding: 32px; border: 2px solid #8af392; position: relative; overflow: hidden;">
+
+                            <div class="card-icon d-flex align-items-center justify-content-center gap-2"
+                                 style="width: 60px; height: 60px; border-radius: 10px; margin-bottom: 24px;
+                                     position: relative; overflow: hidden; background-color: #27752e;">
+                                <img src="./icons/Implementation.svg" alt="" width="30" height="30">
+                            </div>
+                            <h3 class="card-title"
+                                style="font-size: 20px; font-weight: 600; color: black; letter-spacing: -0.025em;">
+                                Odoo Implementation
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!--Odoo Support-->
+                    <div class="col-md-3 mb-4">
+                        <div class="h-100 d-flex flex-column justify-content-center align-items-center text-center"
+                             style="background-color: #c9f9cd; border-radius: 10px;
+                                 padding: 32px; border: 2px solid #8af392; position: relative; overflow: hidden;">
+
+                            <div class="card-icon d-flex align-items-center justify-content-center gap-2"
+                                 style="width: 60px; height: 60px; border-radius: 10px; margin-bottom: 24px;
+                                     position: relative; overflow: hidden; background-color: #27752e;">
+                                <img src="./icons/Support.svg" alt="" width="30" height="30">
+                            </div>
+                            <h3 class="card-title"
+                                style="font-size: 20px; font-weight: 600; color: black; letter-spacing: -0.025em;">
+                                Odoo Support
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!--Odoo Migration-->
+                    <div class="col-md-3 mb-4">
+                        <div class="h-100 d-flex flex-column justify-content-center align-items-center text-center"
+                             style="background-color: #c9f9cd; border-radius: 10px;
+                                 padding: 32px; border: 2px solid #8af392; position: relative; overflow: hidden;">
+
+                            <div class="card-icon d-flex align-items-center justify-content-center gap-2"
+                                 style="width: 60px; height: 60px; border-radius: 10px; margin-bottom: 24px;
+                                     position: relative; overflow: hidden; background-color: #27752e;">
+                                <img src="./icons/Migration.svg" alt="" width="30" height="30">
+                            </div>
+                            <h3 class="card-title"
+                                style="font-size: 20px; font-weight: 600; color: black; letter-spacing: -0.025em;">
+                                Odoo Migration
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!--Odoo integration-->
+                    <div class="col-md-3 mb-4">
+                        <div class="h-100 d-flex flex-column justify-content-center align-items-center text-center"
+                             style="background-color: #c9f9cd; border-radius: 10px;
+                                 padding: 32px; border: 2px solid #8af392; position: relative; overflow: hidden;">
+
+                            <div class="card-icon d-flex align-items-center justify-content-center gap-2"
+                                 style="width: 60px; height: 60px; border-radius: 10px; margin-bottom: 24px;
+                                     position: relative; overflow: hidden; background-color: #27752e;">
+                                <img src="./icons/Integration.svg" alt="" width="30" height="30">
+                            </div>
+                            <h3 class="card-title"
+                                style="font-size: 20px; font-weight: 600; color: black; letter-spacing: -0.025em;">
+                                Odoo Integration
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!--Odoo Consultation-->
+                    <div class="col-md-3 mb-4">
+                        <div class="h-100 d-flex flex-column justify-content-center align-items-center text-center"
+                             style="background-color: #c9f9cd; border-radius: 10px;
+                                 padding: 32px; border: 2px solid #8af392; position: relative; overflow: hidden;">
+
+                            <div class="card-icon d-flex align-items-center justify-content-center gap-2"
+                                 style="width: 60px; height: 60px; border-radius: 10px; margin-bottom: 24px;
+                                     position: relative; overflow: hidden; background-color: #27752e;">
+                                <img src="./icons/Consultation.svg" alt="" width="30" height="30">
+                            </div>
+                            <h3 class="card-title"
+                                style="font-size: 20px; font-weight: 600; color: black; letter-spacing: -0.025em;">
+                                Odoo Consultation
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!--Odoo Licensing-->
+                    <div class="col-md-3 mb-4">
+                        <div class="h-100 d-flex flex-column justify-content-center align-items-center text-center"
+                             style="background-color: #c9f9cd; border-radius: 10px;
+                                 padding: 32px; border: 2px solid #8af392; position: relative; overflow: hidden;">
+
+                            <div class="card-icon d-flex align-items-center justify-content-center gap-2"
+                                 style="width: 60px; height: 60px; border-radius: 10px; margin-bottom: 24px;
+                                     position: relative; overflow: hidden; background-color: #27752e;">
+                                <img src="./icons/Licensing.svg" alt="" width="30" height="30">
+                            </div>
+                            <h3 class="card-title"
+                                style="font-size: 20px; font-weight: 600; color: black; letter-spacing: -0.025em;">
+                                Odoo Licensing
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!--Hire Odoo Developer-->
+                    <div class="col-md-3 mb-4">
+                        <div class="h-100 d-flex flex-column justify-content-center align-items-center text-center"
+                             style="background-color: #c9f9cd; border-radius: 10px;
+                                 padding: 32px; border: 2px solid #8af392; position: relative; overflow: hidden;">
+
+                            <div class="card-icon d-flex align-items-center justify-content-center gap-2"
+                                 style="width: 60px; height: 60px; border-radius: 10px; margin-bottom: 24px;
+                                     position: relative; overflow: hidden; background-color: #27752e;">
+                                <img src="./icons/Developer.svg" alt="" width="30" height="30">
+                            </div>
+                            <h3 class="card-title"
+                                style="font-size: 20px; font-weight: 600; color: black; letter-spacing: -0.025em;">
+                                Hire Odoo Developer
+                            </h3>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+
+    <script src="https://cdn.jsdelivr.ne

@@ -1,0 +1,266 @@
+.o_sale_dashboard {
+    .o_dashboard_card {
+        border-radius: 4px;
+        transition: all 0.15s ease;
+
+        &:hover {
+            opacity: 0.85;
+        }
+
+        .card-body {
+            min-height: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 6px 64x;
+        }
+
+        .smaller {
+            font-size: 0.7rem;
+        }
+
+        .card-count {
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .card-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .card-my {
+            font-size: 0.6rem;
+            margin-top: 4px;
+        }
+    }
+
+    .cursor-pointer {
+        cursor: pointer;
+    }
+
+    // ========================================
+    // QUOTES - Light Blue (Draft/Pending)
+    // ========================================
+    .card-quotes {
+        background-color: #BBDEFB !important;
+
+        .card-count {
+            color: #1565C0;
+        }
+
+        .card-label {
+            color: #0D47A1;
+        }
+
+        .card-my {
+            color: #1976D2;
+        }
+    }
+
+    .card-quotes-zero {
+        background-color: #E3F2FD !important;
+
+        .card-count {
+            color: #90CAF9;
+        }
+
+        .card-label {
+            color: #64B5F6;
+        }
+
+        .card-my {
+            color: #90CAF9;
+        }
+    }
+
+    // ========================================
+    // ORDERS - Light Green (Confirmed/Success)
+    // ========================================
+    .card-orders {
+        background-color: #C8E6C9 !important;
+
+        .card-count {
+            color: #2E7D32;
+        }
+
+        .card-label {
+            color: #1B5E20;
+        }
+
+        .card-my {
+            color: #388E3C;
+        }
+    }
+
+    .card-orders-zero {
+        background-color: #E8F5E9 !important;
+
+        .card-count {
+            color: #A5D6A7;
+        }
+
+        .card-label {
+            color: #81C784;
+        }
+
+        .card-my {
+            color: #A5D6A7;
+        }
+    }
+
+    // ========================================
+    // PRIMARY - Light Cyan (To Invoice, Pending)
+    // ========================================
+    .card-primary {
+        background-color: #B2EBF2 !important;
+
+        .card-count {
+            color: #00838F;
+        }
+
+        .card-label {
+            color: #006064;
+        }
+
+        .card-my {
+            color: #00838F;
+        }
+    }
+
+    .card-primary-zero {
+        background-color: #E0F7FA !important;
+
+        .card-count {
+            color: #80DEEA;
+        }
+
+        .card-label {
+            color: #4DD0E1;
+        }
+
+        .card-my {
+            color: #80DEEA;
+        }
+    }
+
+    // ========================================
+    // WARNING - Light Yellow (Partial Pay, Partial Del, Waiting, Backorders)
+    // ========================================
+    .card-warning {
+        background-color: #FFF9C4 !important;
+
+        .card-count {
+            color: #F57F17;
+        }
+
+        .card-label {
+            color: #E65100;
+        }
+
+        .card-my {
+            color: #FF8F00;
+        }
+    }
+
+    .card-warning-zero {
+        background-color: #FFFDE7 !important;
+
+        .card-count {
+            color: #FFD54F;
+        }
+
+        .card-label {
+            color: #FFCA28;
+        }
+
+        .card-my {
+            color: #FFD54F;
+        }
+    }
+
+    // ========================================
+    // DANGER - Light Pink (Overdue, Late Del, Returns)
+    // ========================================
+    .card-danger {
+        background-color: #FFCDD2 !important;
+
+        .card-count {
+            color: #C62828;
+        }
+
+        .card-label {
+            color: #B71C1C;
+        }
+
+        .card-my {
+            color: #D32F2F;
+        }
+    }
+
+    .card-danger-zero {
+        background-color: #FFEBEE !important;
+
+        .card-count {
+            color: #EF9A9A;
+        }
+
+        .card-label {
+            color: #E57373;
+        }
+
+        .card-my {
+            color: #EF9A9A;
+        }
+    }
+
+    // ========================================
+    // CANCELLED - Always Neutral Gray
+    // ========================================
+    .card-cancelled {
+        background-color: #ECEFF1 !important;
+
+        .card-count {
+            color: #546E7A;
+        }
+
+        .card-label {
+            color: #455A64;
+        }
+
+        .card-my {
+            color: #78909C;
+        }
+    }
+}
+
+.o_dashboard_stats {
+    min-width: 160px;
+    border-left: 1px solid #dee2e6;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    .stat-block {
+        .stat-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #263238;
+            line-height: 1.2;
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #546E7A;
+            margin-top: 2px;
+        }
+        .stat-my {
+            font-size: 0.7rem;
+            color: #78909C;
+            margin-top: 2px;
+        }
+    }
+}

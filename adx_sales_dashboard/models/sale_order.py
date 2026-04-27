@@ -2,6 +2,18 @@
 
 from odoo import _, api, fields, models
 
+# ---------------------------------------------------------------------------
+# PostgreSQL does not recognise legacy pytz timezone aliases.
+# This map normalises known aliases to their canonical IANA names before
+# Odoo's ORM passes the timezone string into a SQL timezone() call.
+# Add more entries here if other legacy aliases surface in future.
+# ---------------------------------------------------------------------------
+_TZ_ALIAS_MAP = {
+    'Asia/Calcutta': 'Asia/Kolkata',
+    'Asia/Ulaanbaatar': 'Asia/Ulaanbaatar',  # already canonical, kept as example
+    'America/Indiana/Indianapolis': 'America/Indiana/Indianapolis',
+}
+
 
 class SaleOrder(models.Model):
     _inherit = 'sale.order'
@@ -130,6 +142,28 @@ class SaleOrder(models.Model):
                           i.invoice_date_due < today
             )
             order.is_overdue_payment = bool(overdue_invoices)
+
+    # -----------------------------------------------------------------------
+    # FIX: Normalise legacy pytz timezone aliases before Odoo's ORM
+    # constructs a SQL timezone() call that PostgreSQL cannot recognise.
+    #
+    # Root cause: user.tz may be stored as 'Asia/Calcutta' (a legacy pytz
+    # alias). Python/pytz accepts it, but PostgreSQL's timezone() function
+    # only accepts canonical IANA names (e.g. 'Asia/Kolkata').
+    #
+    # Approach: temporarily swap the user's tz on the environment context
+    # for the duration of this _read_group call only. No DB write, no side
+    # effects, no business logic change.
+    # -----------------------------------------------------------------------
+    def _read_group(self, domain, groupby=(), aggregates=(), having=(), offset=0, limit=None, order=None):
+        user_tz = self.env.context.get('tz') or self.env.user.tz
+        canonical_tz = _TZ_ALIAS_MAP.get(user_tz, user_tz)
+        if canonical_tz != user_tz:
+            self = self.with_context(tz=canonical_tz)
+        return super()._read_group(
+            domain, groupby=groupby, aggregates=aggregates,
+            having=having, offset=offset, limit=limit, order=order,
+        )
 
     @api.model
     def retrieve_dashboard(self):
